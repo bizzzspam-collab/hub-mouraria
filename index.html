@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub Criativo da Mouraria – Canal do Bairro</title>
+<meta name="claude:search" content="Protótipo da página que abre ao ler o QR de um cartaz do Hub Criativo da Mouraria. Tem o Canal WhatsApp do bairro, a agenda da semana e o Asset Market (o que o bairro precisa e o que oferece). Disponível em português e inglês, com conteúdo ilustrativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ec;--card:#fffdf9;--ink:#1f1a24;--mute:#6b6173;--purple:#4a1d6b;--gold:#b9a27f;--sand:#e9d6b8;--line:#e4d9c7;--wa:#1f8f4e;--bubble:#ffffff;--chat:#ece3d3;--tag:#f1e2f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121c;--card:#221b29;--ink:#f3ecf6;--mute:#b3a8bb;--purple:#d9b8ee;--gold:#c9b38f;--sand:#3a2f2a;--line:#3a3142;--wa:#4fd08a;--bubble:#2b2333;--chat:#1d1624;--tag:#3a2848;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17121c;--card:#221b29;--ink:#f3ecf6;--mute:#b3a8bb;--purple:#d9b8ee;--gold:#c9b38f;--sand:#3a2f2a;--line:#3a3142;--wa:#4fd08a;--bubble:#2b2333;--chat:#1d1624;--tag:#3a2848;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);overflow-x:hidden;color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px 40px}
+.demo{background:var(--purple);color:var(--bg);font-size:12.5px;text-align:center;padding:6px 12px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px}
+.mark{font:600 12px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:.14em}
+.mark b{display:block;font-size:19px;letter-spacing:.2em;font-weight:600}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mute);font:600 13px Inter;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--purple);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{margin:22px 0 0;padding:6px 0 0;text-align:center}
+.seen{font-size:13px;color:var(--mute);min-height:20px;margin:0 0 6px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:20px}
+.hero p{margin:10px auto 18px;max-width:30ch;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font:600 16px Inter;padding:14px 22px;border-radius:99px;min-height:48px}
+:root:not([data-theme="light"]) .cta{color:#0d2417}
+.free{font-size:13px;color:var(--mute);margin:10px 0 0}
+.nav{display:flex;gap:8px;margin:20px 0 0;overflow-x:auto}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:99px;font-weight:500;font-size:14px}
+section{margin-top:34px}
+h2{font-size:24px;font-weight:800;letter-spacing:-.01em;color:var(--purple)}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.chat{background:var(--chat);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.chead{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--purple);color:var(--bg);display:grid;place-items:center;font:700 15px "Bricolage Grotesque"}
+.chead b{display:block;font-size:15px}.chead small{color:var(--mute)}
+.msg{background:var(--bubble);border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:15px;max-width:94%}
+.msg time{display:block;text-align:right;font-size:11px;color:var(--mute);margin-top:4px}
+.ex{display:inline-block;font:600 11px Inter;background:var(--tag);color:var(--purple);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.agenda li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.date{width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--sand);border-radius:10px;font:700 22px/1 "Bricolage Grotesque"}
+.date small{display:block;font:600 11px/1 Inter;margin-top:5px;color:var(--mute)}
+.agenda h3{font-size:16px}.agenda p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.agenda .where{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--purple)}
+.board{display:grid;gap:12px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.col h3{font-size:16px;margin-bottom:8px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.col li{background:var(--tag);border-radius:8px;padding:9px 11px;font-size:14.5px}
+.col.o li{background:var(--sand)}
+.btn2{display:block;text-align:center;margin-top:14px;border:2px solid var(--purple);color:var(--purple);text-decoration:none;border-radius:99px;padding:11px;font-weight:600}
+.row{display:grid;gap:10px;max-width:320px;margin:18px auto 0}
+.row .btn2{margin-top:0}
+.btn2.fill{background:var(--purple);color:var(--bg)}
+.col li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.col li button{border:0;background:none;color:var(--mute);font-size:20px;line-height:1;min-width:32px;min-height:32px;cursor:pointer;border-radius:8px}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;min-width:0;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.add button{border:0;background:var(--purple);color:var(--bg);font:600 15px Inter,sans-serif;border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer}
+:root{--t1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23b9a27f' stroke-opacity='.22' stroke-width='1.2'%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 6v16M32 42v16M6 32h16M42 32h16'/%3E%3Cpath d='M0 0a14 14 0 0 1 14 14M64 0a14 14 0 0 0-14 14M0 64a14 14 0 0 0 14-14M64 64a14 14 0 0 1-14-14'/%3E%3C/svg%3E");--t2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23b9a27f' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M32 4L60 32 32 60 4 32z'/%3E%3Cpath d='M32 20L44 32 32 44 20 32z'/%3E%3C/svg%3E");--t3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23b9a27f' stroke-opacity='.22' stroke-width='1.2'%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3Ccircle cx='48' cy='16' r='3'/%3E%3Ccircle cx='16' cy='48' r='3'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/svg%3E");--t4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23b9a27f' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0a16 16 0 0 1 32 0M0 64a16 16 0 0 1 32 0a16 16 0 0 1 32 0M-16 48a16 16 0 0 1 32 0a16 16 0 0 1 32 0a16 16 0 0 1 32 0'/%3E%3C/svg%3E");--t5:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23b9a27f' stroke-opacity='.22' stroke-width='1.2'%3E%3Crect x='10' y='10' width='44' height='44'/%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Cpath d='M10 10l10 10M54 10L44 20M10 54l10-10M54 54L44 44'/%3E%3C/svg%3E")}
+.hero,section{position:relative}
+.hero::before,section::before{content:"";position:absolute;z-index:-1;left:50%;top:-18px;bottom:-10px;width:100vw;transform:translateX(-50%);background-image:var(--tile);-webkit-mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent);pointer-events:none}
+.hero{--tile:var(--t1)}#agenda{--tile:var(--t2)}#avisos{--tile:var(--t3)}#quadro{--tile:var(--t4)}#mapa{--tile:var(--t5)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:99px;min-height:40px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--purple);color:var(--bg);border-color:var(--purple)}
+.agenda li.off{display:none}
+.tagfree{display:inline-block;margin:6px 0 0 6px;font:600 11px Inter,sans-serif;background:var(--tag);color:var(--purple);border-radius:6px;padding:2px 7px}
+.cnt{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+.avbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.seg{display:flex;gap:8px}
+button.btn2{background:none;width:100%;font:600 16px Inter,sans-serif;cursor:pointer}
+button.btn2.fill{background:var(--purple)}
+.avbox .btn2{margin-top:14px}
+.printonly{display:none;font:700 18px "Bricolage Grotesque",sans-serif;margin-bottom:10px}
+@media print{.demo,.top,.hero,.nav,.chips,#avisos,#quadro,#mapa,footer,dialog,#anone{display:none!important}body{background:#fff!important;color:#000}section::before,.hero::before{display:none}.agenda li.off{display:grid!important}.printonly{display:block!important}}
+[hidden]{display:none!important}
+.col li{flex-wrap:wrap}
+.col li button.help{font:600 13px Inter,sans-serif;color:var(--bg);background:var(--purple);border-radius:99px;padding:6px 12px;min-height:34px;min-width:0;white-space:nowrap}
+.col li button.help:disabled{background:none;color:var(--purple);cursor:default}
+.who{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.who button{border:0;background:none;color:var(--purple);font:600 13.5px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+#map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#gmap{width:100%;height:290px;border:1px solid var(--line);border-radius:14px;display:block;background:var(--card)}
+.st{fill:none;stroke:var(--sand);stroke-width:8;stroke-linecap:round}
+.st2{fill:none;stroke:var(--gold);stroke-opacity:.5;stroke-width:1.5;stroke-dasharray:4 5}
+.pin{cursor:pointer}.pin circle{fill:var(--purple);stroke:var(--card);stroke-width:3}
+.pin text{fill:var(--bg);font:700 12px Inter,sans-serif;text-anchor:middle}
+.pin.on circle{fill:var(--ink)}.pin:focus-visible circle{stroke:var(--gold);stroke-width:4}
+.pinfo{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pinfo h3{font-size:17px}.pinfo p{margin:4px 0 8px;font-size:14.5px;color:var(--mute)}
+.pinfo a{color:var(--purple);font-weight:600;font-size:14px}
+dialog{border:0;border-radius:18px;padding:22px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,10,30,.55)}
+dialog label,.avbox label{display:block;margin-top:12px;font-weight:600;font-size:14px}
+dialog input,dialog select,.avbox input{display:block;width:100%;margin-top:4px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+.btns{display:flex;gap:8px;margin-top:16px}
+.btns button{flex:1;min-height:46px;border-radius:99px;font:600 15px Inter,sans-serif;cursor:pointer;border:2px solid var(--purple);background:var(--purple);color:var(--bg)}
+.btns .ghost{background:none;color:var(--purple)}
+footer{margin-top:36px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="demo" data-i="demo">Protótipo · conteúdo ilustrativo</div>
+<div class="wrap">
+  <div class="top">
+    <div class="mark">HUB CRIATIVO<b>MOURARIA</b></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ne" aria-pressed="false">NE</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <p class="seen" id="seen"></p>
+    <h1 data-i="h1">O que se passa no bairro, no teu telemóvel.</h1>
+    <a class="cta" href="https://whatsapp.com/channel/EXEMPLO" id="follow">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .600l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.5.100.600-.1l.9-1.100c.2-.3.400-.2.600-.1l2 .9c.3.100.5.200.5.400.1.100.1.700-.1 1.200z"/></svg>
+      <span data-i="follow">Seguir o canal no WhatsApp</span></a>
+    <div class="row">
+      <a class="btn2 fill" id="open" href="#" target="_blank" rel="noopener"><span data-i="open">Open call: usar o espaço do Hub</span> ↗</a>
+      <a class="btn2" id="site" href="#" target="_blank" rel="noopener"><span data-i="site">Site oficial do Hub</span> ↗</a>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Secções">
+    <a href="#agenda" data-i="n2">Agenda</a><a href="#quadro" data-i="n3">Asset Market</a><a href="#mapa" data-i="nm">Mapa</a>
+  </nav>
+
+  <section id="agenda">
+    <h2 data-i="a_h">Agenda da semana</h2>
+    <p class="sub"><span data-i="a_s">Todas as atividades são abertas aos moradores.</span></p>
+    <p class="printonly">Hub Criativo da Mouraria · hubcriativomouraria.pt</p>
+    <div class="chips" role="group" aria-label="Filtros"><button type="button" class="chip" data-f="late" aria-pressed="false" data-i="f1">Depois das 18h</button><button type="button" class="chip" data-f="free" aria-pressed="false" data-i="f2">Grátis</button><button type="button" class="chip" data-f="we" aria-pressed="false" data-i="f3">Fim de semana</button></div>
+    <p class="sub" id="anone" hidden data-i="a_none">Sem atividades com estes filtros.</p>
+    <ul class="agenda"><li data-late="1" data-free="1" data-we="0"><div class="date">11<small data-i="d1">QUA</small></div><div><h3 data-i="e1">Workshop: dar nova vida à roupa</h3><p data-i="e1p">Um criativo do Hub ensina a transformar peças antigas. Material incluído.</p><span class="where" data-i="e1w">No Hub · 18h30</span><span class="tagfree" data-i="fr">Grátis</span></div></li><li data-late="0" data-free="1" data-we="1"><div class="date">14<small data-i="d2">SÁB</small></div><div><h3 data-i="e2">Pop-up de moda de autor</h3><p data-i="e2p">Peças de uma designer do Hub numa loja vintage do bairro.</p><span class="where" data-i="e2w">Malala Vintage Graça · 11h–17h</span><span class="tagfree" data-i="fr">Grátis</span></div></li><li data-late="0" data-free="1" data-we="1"><div class="date">15<small data-i="d4">DOM</small></div><div><h3 data-i="e4">Uma conversa, um café</h3><p data-i="e4p">Vizinhos e criativos do Hub à conversa, com café para todos.</p><span class="where" data-i="e4w">No Hub · 10h30</span><span class="tagfree" data-i="fr">Grátis</span></div></li><li data-late="0" data-free="0" data-we="0"><div class="date">16<small data-i="d3">SEG</small></div><div><h3 data-i="e3">Pintar azulejos</h3><p data-i="e3p">Aprende com uma artesã e leva o teu para casa.</p><span class="where" data-i="e3w">No Hub · 17h30</span></div></li></ul>
+  </section>
+
+  <section id="avisos">
+    <h2 data-i="av_h">Sem WhatsApp?</h2>
+    <p class="sub" data-i="av_s">Recebe os avisos da semana por SMS ou email, ou imprime a agenda e afixa-a.</p>
+    <form id="avform" class="avbox">
+      <div class="seg" role="group"><button type="button" class="chip" data-m="sms" aria-pressed="true" data-i="av_sms">SMS</button><button type="button" class="chip" data-m="mail" aria-pressed="false" data-i="av_mail">Email</button></div>
+      <label id="avl1"><span data-i="av_tel">Número de telemóvel</span><input id="avtel" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{9,18}" placeholder="+351 912 345 678"></label>
+      <label id="avl2" hidden><span data-i="lg_e">Email</span><input id="avem" type="email" autocomplete="email" placeholder="nome@email.pt"></label>
+      <button class="btn2 fill" type="submit" data-i="av_go">Quero receber os avisos</button>
+      <p class="note" id="avok" role="status"></p>
+    </form>
+    <button type="button" class="btn2" id="printbtn" style="margin-top:12px" data-i="av_print">Ver a agenda para imprimir e afixar</button>
+  </section>
+
+  <section id="quadro">
+    <h2 data-i="q_h">Asset Market</h2>
+    <p class="sub"><span data-i="q_s">O quadro do bairro: o que o Hub procura e o que vocês procuram.</span></p>
+    <p class="who" id="who" hidden><span id="whoname"></span> <button type="button" id="logout" data-i="out">Terminar sessão</button></p>
+    <div class="board">
+      <div class="col"><h3 data-i="q1">O que o Hub procura</h3><ul><li><span data-i="q1a">Fotógrafo para a festa do largo</span><button type="button" class="help" data-i="help">Posso ajudar</button><small class="cnt" data-c="0"></small></li><li><span data-i="q1b">Ajuda para pintar a montra de uma loja</span><button type="button" class="help" data-i="help">Posso ajudar</button><small class="cnt" data-c="1"></small></li><li><span data-i="q1c">Moradores para dar um workshop</span><button type="button" class="help" data-i="help">Posso ajudar</button><small class="cnt" data-c="2"></small></li></ul></div>
+      <div class="col o"><h3 data-i="q2">O que vocês procuram</h3><ul id="mine"><li data-i="q2a">Designer gráfico para menus e cartazes</li><li data-i="q2b">Espaço no Hub para um projeto de moradores</li><li data-i="q2c">Uma sala para aulas de ioga ao fim de semana</li></ul>
+        <div class="add"><input id="newitem" type="text" maxlength="80" data-ph="ph" placeholder="Escreve o que procuras" aria-label="Escreve o que procuras"><button id="addbtn" type="button" data-i="add">Acrescentar</button></div>
+        <p class="note" id="addmsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa">
+    <h2 data-i="map_h">Mapa do bairro</h2>
+    <p class="sub"><span data-i="map_s">Onde há atividades esta semana. Escolhe um local para o ver no mapa.</span></p>
+    <iframe id="gmap" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="chips" id="plist" role="group" aria-label="Locais" style="margin:12px 0 0"></div>
+    <div class="pinfo"><h3 id="pn"></h3><p id="ptx"></p><a id="pl" href="#" target="_blank" rel="noopener"><span data-i="maps">Ver no Google Maps</span> ↗</a></div>
+  </section>
+
+  <footer><span data-i="foot">Hub Criativo da Mouraria · O Hub é do bairro.</span></footer>
+</div>
+<dialog id="login" aria-labelledby="lgt">
+  <form id="lgform">
+    <h3 id="lgt" data-i="lg_t">Criar conta ou iniciar sessão</h3>
+    <p class="sub" data-i="lg_s">Apresenta-te primeiro para poderes ajudar ou acrescentar o que procuras.</p>
+    <label><span data-i="lg_n">Nome</span><input name="n" required autocomplete="name"></label>
+    <label><span data-i="lg_e">Email</span><input name="e" type="email" required autocomplete="email"></label>
+    <label><span data-i="lg_r">Ligação ao bairro</span><select name="r" required><option value="" disabled selected data-i="lg_p">Escolhe uma opção</option><option value="r1" data-i="r1">Morador da Mouraria</option><option value="r2" data-i="r2">Morador fora da Mouraria</option><option value="r3" data-i="r3">Artista do Hub</option><option value="r4" data-i="r4">Artista fora do Hub</option></select></label>
+    <p class="note" data-i="lg_note">Protótipo: os dados não são guardados.</p>
+    <div class="btns"><button type="button" class="ghost" id="lgcancel" data-i="lg_c">Cancelar</button><button type="submit" data-i="lg_ok">Continuar</button></div>
+  </form>
+</dialog>
+<script>
+function tr(k,l){l=l||cur;return T[l][k]||T.en[k]||T.pt[k]||""}
+var T={pt:{},en:{
+demo:"Prototype · illustrative content",h1:"What’s happening in the neighbourhood, on your phone.",lead:"Weekly notices, workshops and pop-ups in Mouraria. For everyone, whether or not you’re part of the Hub.",follow:"Follow the channel on WhatsApp",open:"Open call: use the Hub space",site:"Hub official website",free:"Free. No groups, no chatting: just the notices.",n1:"Channel",n2:"Agenda",n3:"Asset Market",
+c_h:"This is the channel",c_s:"One message at a time. It reaches every follower, no algorithms.",c_f:"Channel · open to everyone",ex:"example",ex2:"example",ex3:"example",ex4:"example",ex5:"example",
+m1h:"This week in Mouraria",m1:"Wednesday: upcycling clothes workshop, open to neighbours. Saturday: designer fashion pop-up at Malala Vintage Graça.",m2h:"Neighbourhood notice",m2:"Friday, the square on Rua do Benformoso is closed to traffic for the market. Stop by the Hub stand and say hello.",m3h:"Wanted",m3:"A local tasca needs help with its menu. A Hub designer is available. See the board.",
+a_h:"This week’s agenda",a_s:"All activities are open to residents.",d1:"WED",d2:"SAT",d3:"MON",
+e1:"Workshop: give clothes a new life",e1p:"A Hub creative teaches how to transform old pieces. Materials included.",e1w:"At the Hub · 6:30 pm",
+e2:"Designer fashion pop-up",e2p:"Pieces by a Hub designer in a vintage shop in the neighbourhood.",e2w:"Malala Vintage Graça · 11 am–5 pm",
+e3:"Paint azulejos",e3p:"Learn from a craftswoman and take yours home.",e3w:"At the Hub · 5:30 pm",
+q_h:"Asset Market",q_s:"The neighbourhood board: what the Hub is looking for and what you are looking for.",q1:"What the Hub is looking for",q1a:"Photographer for the square party",q1b:"Help painting a shop window",q1c:"Residents to teach a workshop",q2:"What you are looking for",q2a:"Graphic designer for menus and posters",q2b:"Hub space for a residents’ project",q2c:"A room for weekend yoga classes",add:"Add",rm:"Remove",ph:"Write what you are looking for",foot:"Hub Criativo da Mouraria · The Hub belongs to the neighbourhood."}};
+document.querySelectorAll("[data-i]").forEach(function(e){T.pt[e.dataset.i]=e.textContent});
+var LINKS={whatsapp:"https://whatsapp.com/channel/EXEMPLO",openCall:"https://EXEMPLO-open-call",site:"https://www.hubcriativomouraria.pt/"};
+document.getElementById("follow").href=LINKS.whatsapp;document.getElementById("open").href=LINKS.openCall;document.getElementById("site").href=LINKS.site;
+var cur="pt";
+function setLang(l){cur=l;document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(function(e){var v=tr(e.dataset.i,l);if(v)e.textContent=v});
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=tr(e.dataset.ph,l);e.setAttribute("aria-label",tr(e.dataset.ph,l))});draw();selPin(selIdx);renderWho();renderMsg();renderCnt();avOk();seen()}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+function seen(){var s="";try{var p=new URLSearchParams(location.search).get("local");if(p){s=(tr("seenp")+" ")+p.replace(/-/g," ")}}catch(e){}
+document.getElementById("seen").textContent=s}
+T.pt.ph="Escreve o que procuras";T.pt.rm="Remover";
+var KEY="hub-asset-mine",mine=[];
+try{mine=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){mine=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}}
+function draw(){var ul=document.getElementById("mine");ul.querySelectorAll("li.u").forEach(function(n){n.remove()});
+mine.forEach(function(t,i){var li=document.createElement("li");li.className="u";var sp=document.createElement("span");sp.textContent=t;var b=document.createElement("button");b.type="button";b.textContent="×";b.setAttribute("aria-label",tr("rm"));b.onclick=function(){mine.splice(i,1);save();draw()};li.appendChild(sp);li.appendChild(b);ul.appendChild(li)})}
+function addItem(){var inp=document.getElementById("newitem"),v=inp.value.trim();if(!v)return;mine.push(v);inp.value="";save();draw();added=true;renderMsg();inp.focus()}
+Object.assign(T.pt,{helped:"✓ Obrigado!",who:"Sessão iniciada como",seenp:"Cartaz:",p1n:"Hub Criativo da Mouraria",p1t:"Quarta, 18h30: workshop de roupa. Segunda, 17h30: pintar azulejos.",p2n:"Malala Vintage Graça",p2t:"Sábado, 11h–17h: pop-up de moda de autor.",p3n:"Tasca Os Amigos da Severa",p3t:"Parceria: novo menu e cartazes de eventos, por uma designer do Hub.",p4n:"Restaurante Maria da Mouraria",p4t:"Parceria: azulejos pintados à mão, inspirados no fado."});
+Object.assign(T.en,{nm:"Map",map_h:"Neighbourhood map",map_s:"Where activities are happening this week. Choose a place to see it on the map.",ex6:"example",maps:"View on Google Maps",help:"I can help",helped:"✓ Thank you!",seenp:"Poster:",who:"Signed in as",out:"Sign out",lg_t:"Create an account or sign in",lg_s:"Introduce yourself first so you can offer help or add what you are looking for.",lg_n:"Name",lg_e:"Email",lg_r:"Connection to the neighbourhood",lg_p:"Choose an option",r1:"Mouraria resident",r2:"Resident outside Mouraria",r3:"Hub artist",r4:"Artist outside the Hub",lg_ok:"Continue",lg_c:"Cancel",lg_note:"Prototype: data is not saved.",p1n:"Hub Criativo da Mouraria",p1t:"Wednesday 6:30 pm: clothes workshop. Monday 5:30 pm: paint azulejos.",p2n:"Malala Vintage Graça",p2t:"Saturday 11 am–5 pm: designer fashion pop-up.",p3n:"Tasca Os Amigos da Severa",p3t:"Partnership: new menu and event posters by a Hub designer.",p4n:"Restaurante Maria da Mouraria",p4t:"Partnership: hand-painted tiles inspired by fado."});
+T.ne={demo:"प्रोटोटाइप · चित्रात्मक सामग्री",h1:"छिमेकमा के भइरहेको छ, तपाईंको फोनमै।",lead:"मौरारियाका साप्ताहिक सूचना, कार्यशाला र पप-अप। सबैका लागि, तपाईं हबको हुनुहुन्छ वा हुनुहुन्न।",follow:"WhatsApp मा च्यानल फलो गर्नुहोस्",open:"ओपन कल: हबको ठाउँ प्रयोग गर्नुहोस्",site:"हबको आधिकारिक वेबसाइट",free:"निःशुल्क। कुनै समूह छैन, कुराकानी छैन: सूचना मात्र।",n2:"कार्यक्रम",nm:"नक्सा",n3:"एसेट मार्केट",a_h:"यस हप्ताको कार्यक्रम",a_s:"सबै गतिविधि बासिन्दाका लागि खुला छन्।",d1:"बुध",d2:"शनि",d3:"सोम",e1:"कार्यशाला: कपडालाई नयाँ जीवन दिऔं",e1p:"हबका एक सृजनशील व्यक्तिले पुराना कपडा बदल्न सिकाउँछन्। सामग्री समावेश।",e1w:"हबमा · साँझ ६:३०",e2:"डिजाइनर फेसन पप-अप",e2p:"हबकी डिजाइनरका कपडा छिमेकको भिन्टेज पसलमा।",e2w:"Malala Vintage Graça · बिहान ११–साँझ ५",e3:"अजुलेजो (टाइल) रंगाउने",e3p:"कारीगरसँग सिकेर आफ्नो टाइल घर लैजानुहोस्।",e3w:"हबमा · साँझ ५:३०",map_h:"छिमेकको नक्सा",map_s:"यस हप्ता जहाँ गतिविधि हुँदैछन्। नक्सामा हेर्न एउटा ठाउँ छान्नुहोस्।",maps:"Google Maps मा हेर्नुहोस्",q_h:"एसेट मार्केट",q_s:"छिमेकको बोर्ड: हबले के खोजिरहेको छ र तपाईंहरूले के खोज्दै हुनुहुन्छ।",q1:"हबले के खोजिरहेको छ",q1a:"ठाउँको पार्टीका लागि फोटोग्राफर",q1b:"पसलको सिसा रंगाउन मद्दत",q1c:"कार्यशाला चलाउन बासिन्दाहरू",q2:"तपाईंहरूले के खोज्दै हुनुहुन्छ",q2a:"मेनु र पोस्टरका लागि ग्राफिक डिजाइनर",q2b:"बासिन्दाको परियोजनाका लागि हबमा ठाउँ",q2c:"सप्ताहन्तमा योग कक्षाका लागि कोठा",add:"थप्नुहोस्",rm:"हटाउनुहोस्",ph:"तपाईंले के खोज्दै हुनुहुन्छ लेख्नुहोस्",help:"म मद्दत गर्न सक्छु",helped:"✓ धन्यवाद!",seenp:"पोस्टर:",who:"साइन इन:",out:"साइन आउट",lg_t:"खाता बनाउनुहोस् वा साइन इन गर्नुहोस्",lg_s:"मद्दत गर्न वा आफूले खोजेको थप्न पहिले आफ्नो परिचय दिनुहोस्।",lg_n:"नाम",lg_e:"इमेल",lg_r:"छिमेकसँगको सम्बन्ध",lg_p:"एउटा छान्नुहोस्",r1:"मौरारियाको बासिन्दा",r2:"मौरारिया बाहिरको बासिन्दा",r3:"हबको कलाकार",r4:"हब बाहिरको कलाकार",lg_ok:"जारी राख्नुहोस्",lg_c:"रद्द गर्नुहोस्",lg_note:"प्रोटोटाइप: डाटा सुरक्षित गरिँदैन।",foot:"मौरारिया क्रिएटिभ हब · हब छिमेकको हो।",p1t:"बुधबार साँझ ६:३०: कपडा कार्यशाला। सोमबार साँझ ५:३०: अजुलेजो रंगाउने।",p2t:"शनिबार बिहान ११–साँझ ५: डिजाइनर फेसन पप-अप।",p3t:"साझेदारी: हबकी डिजाइनरद्वारा नयाँ मेनु र कार्यक्रमका पोस्टर।",p4t:"साझेदारी: फादोबाट प्रेरित हातले रंगाइएका टाइल।"};
+["ex","ex2","ex3","ex4","ex5","ex6"].forEach(function(k){T.ne[k]="उदाहरण"});
+
+/* conta / sessão */
+var user=null,pending=null,dlg=document.getElementById("login"),inp=document.getElementById("newitem");
+function need(fn){if(user){fn();return}pending=fn;dlg.showModal()}
+function renderWho(){var w=document.getElementById("who");w.hidden=!user;if(user)document.getElementById("whoname").textContent=tr("who")+" "+user.n+" · "+tr(user.r)}
+document.getElementById("lgform").addEventListener("submit",function(e){e.preventDefault();var f=new FormData(e.target);user={n:f.get("n"),e:f.get("e"),r:f.get("r")};var go=pending;pending=null;dlg.close();e.target.reset();renderWho();if(go)go()});
+document.getElementById("lgcancel").onclick=function(){pending=null;dlg.close()};
+dlg.addEventListener("cancel",function(){pending=null});
+document.getElementById("logout").onclick=function(){user=null;added=false;renderWho();renderMsg()};
+document.querySelectorAll("button.help").forEach(function(b){b.onclick=function(){need(function(){b.dataset.i="helped";b.textContent=tr("helped");b.disabled=true;HC[+b.parentNode.querySelector(".cnt").dataset.c]++;renderCnt()})}});
+document.getElementById("addbtn").onclick=function(){need(addItem)};
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();need(addItem)}});
+inp.addEventListener("focus",function(){if(!user){inp.blur();need(function(){inp.focus()})}});
+draw();
+
+/* mapa */
+var PINS=[{k:"p1",q:"Hub Criativo da Mouraria Lisboa"},{k:"p2",q:"Malala Vintage Graça Lisboa"},{k:"p3",q:"Os Amigos da Severa Lisboa"},{k:"p4",q:"Maria da Mouraria restaurante Lisboa"}],selIdx=0,pl=document.getElementById("plist");
+PINS.forEach(function(P,i){var b=document.createElement("button");b.type="button";b.className="chip";b.onclick=function(){selPin(i)};pl.appendChild(b);P.b=b});
+function selPin(i){selIdx=i;var P=PINS[i];PINS.forEach(function(Q,j){Q.b.textContent=(j+1)+". "+tr(Q.k+"n");Q.b.setAttribute("aria-pressed",Q===P)});
+document.getElementById("pn").textContent=tr(P.k+"n");document.getElementById("ptx").textContent=tr(P.k+"t");
+var q=encodeURIComponent(P.q),f=document.getElementById("gmap"),u="https://maps.google.com/maps?q="+q+"&z=17&output=embed";
+document.getElementById("pl").href="https://www.google.com/maps/search/?api=1&query="+q;if(f.dataset.u!==u){f.dataset.u=u;f.src=u}}
+selPin(0);
+Object.assign(T.pt,{av_ok:"Feito! Vais receber os avisos da semana em:",add_hint:"Se encontrarmos alguém com o que procuras, entramos em contacto contigo.",add_ok:"Obrigado, {n}! Se encontrarmos alguém com o que procuras, entramos em contacto contigo por email.",c0:"Ainda ninguém se ofereceu",c1:"1 pessoa já se ofereceu",cn:"{n} pessoas já se ofereceram"});
+Object.assign(T.en,{f1:"After 6 pm",f2:"Free",f3:"Weekend",a_none:"No activities match these filters.",fr:"Free",d4:"SUN",e4:"A chat and a coffee",e4p:"Neighbours and Hub creatives chatting over coffee, on the house.",e4w:"At the Hub · 10:30 am",av_h:"No WhatsApp?",av_s:"Get the weekly notices by SMS or email, or print the agenda and put it up.",av_sms:"SMS",av_mail:"Email",av_tel:"Mobile number",av_go:"I want to receive the notices",av_print:"See the agenda to print and put up",av_ok:"Done! You will receive the weekly notices at:",add_hint:"If we find someone with what you are looking for, we will contact you.",add_ok:"Thank you, {n}! If we find someone with what you are looking for, we will contact you by email.",c0:"No one has offered yet",c1:"1 person has already offered",cn:"{n} people have already offered"});
+Object.assign(T.ne,{f1:"साँझ ६ बजेपछि",f2:"निःशुल्क",f3:"सप्ताहन्त",a_none:"यी फिल्टरसँग मिल्ने गतिविधि छैन।",fr:"निःशुल्क",d4:"आइत",e4:"कुराकानी र एक कप कफी",e4p:"छिमेकी र हबका सृजनशील व्यक्तिहरू कफीसँगै गफगाफ गर्दै।",e4w:"हबमा · बिहान १०:३०",av_h:"WhatsApp छैन?",av_s:"साप्ताहिक सूचना SMS वा इमेलबाट पाउनुहोस्, वा कार्यक्रम छापेर टाँस्नुहोस्।",av_sms:"SMS",av_mail:"इमेल",av_tel:"मोबाइल नम्बर",av_go:"मलाई सूचना चाहिन्छ",av_print:"छाप्न र टाँस्न कार्यक्रम हेर्नुहोस्",av_ok:"भयो! तपाईंले साप्ताहिक सूचना यहाँ पाउनुहुनेछ:",add_hint:"तपाईंले खोजेको कुरा भएको कोही भेटियो भने हामी तपाईंलाई सम्पर्क गर्नेछौं।",add_ok:"धन्यवाद, {n}! तपाईंले खोजेको कुरा भएको कोही भेटियो भने हामी इमेलमार्फत सम्पर्क गर्नेछौं।",c0:"अहिलेसम्म कसैले प्रस्ताव गरेका छैनन्",c1:"१ जनाले मद्दत प्रस्ताव गरिसकेका छन्",cn:"{n} जनाले मद्दत प्रस्ताव गरिसकेका छन्"});
+
+/* contagem, mensagem, filtros, avisos */
+var HC=[2,0,1],added=false;
+function renderCnt(){document.querySelectorAll(".cnt").forEach(function(c){var n=HC[+c.dataset.c];c.textContent=n===0?tr("c0"):n===1?tr("c1"):tr("cn").replace("{n}",n)})}
+function renderMsg(){document.getElementById("addmsg").textContent=(added&&user)?tr("add_ok").replace("{n}",user.n):tr("add_hint")}
+var act={};
+document.querySelectorAll(".chip[data-f]").forEach(function(c){c.onclick=function(){var f=c.dataset.f;act[f]=!act[f];c.setAttribute("aria-pressed",!!act[f]);filt()}});
+function filt(){var n=0;document.querySelectorAll(".agenda li").forEach(function(li){var ok=Object.keys(act).every(function(f){return !act[f]||li.dataset[f]==="1"});li.classList.toggle("off",!ok);if(ok)n++});document.getElementById("anone").hidden=n>0}
+var avMode="sms",avLast=null;
+function avOk(){document.getElementById("avok").textContent=avLast?tr("av_ok")+" "+avLast:""}
+document.querySelectorAll(".seg .chip").forEach(function(b){b.onclick=function(){avMode=b.dataset.m;document.querySelectorAll(".seg .chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});var sms=avMode==="sms";document.getElementById("avl1").hidden=!sms;document.getElementById("avl2").hidden=sms;document.getElementById("avtel").required=sms;document.getElementById("avem").required=!sms;avLast=null;avOk()}});
+document.getElementById("avform").addEventListener("submit",function(e){e.preventDefault();avLast=(avMode==="sms"?document.getElementById("avtel"):document.getElementById("avem")).value.trim();avOk()});
+document.getElementById("printbtn").onclick=function(){window.print()};
+renderCnt();renderMsg();
+document.querySelectorAll('a[href^="#"]:not(#post)').forEach(function(a){a.addEventListener("click",function(e){var t=document.getElementById(a.getAttribute("href").slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"})}})});
+seen();
+</script>
+</body>
+</html>
